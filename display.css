@@ -1,0 +1,380 @@
+/* ═══════════════════════════════════════════════════════════
+   display.css — Hanna Instruments TV Dashboard
+   Optimizado para 1920×1080, legible desde ~3 metros
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Reset y base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Paleta */
+  --color-bg:         #0d1117;
+  --color-surface:    #161b22;
+  --color-border:     #30363d;
+  --color-text:       #e6edf3;
+  --color-muted:      #8b949e;
+  --color-brand:      #e31e24;   /* rojo Hanna */
+
+  /* Semáforo KPI */
+  --color-green:      #3fb950;
+  --color-amber:      #d29922;
+  --color-red:        #f85149;
+
+  /* Spotify */
+  --color-spotify:    #1db954;
+
+  /* Tipografía — fuentes del sistema, sin Google Fonts (offline-friendly) */
+  --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Espaciado base */
+  --gap: 24px;
+}
+
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;           /* Sin scroll — todo debe caber en pantalla */
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 40px;
+  background: var(--color-surface);
+  border-bottom: 3px solid var(--color-brand);
+  height: 80px;
+}
+
+.header__brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.header__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.header__sub {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+.header__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.header__date {
+  font-size: 1.1rem;
+  color: var(--color-muted);
+}
+
+.header__time {
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+/* ── Dashboard principal ──────────────────────────────────── */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  padding: var(--gap) 40px;
+  height: calc(1080px - 80px);  /* altura restante después del header */
+  gap: var(--gap);
+}
+
+/* ── Barra de periodo ─────────────────────────────────────── */
+.periodo-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 1rem;
+}
+
+.periodo-bar__label {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.periodo-bar__value {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--color-text);
+  margin-right: 24px;
+}
+
+/* ── Grid de KPI cards ────────────────────────────────────── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  flex: 1;                    /* ocupa el espacio disponible */
+}
+
+/* ── KPI Card ─────────────────────────────────────────────── */
+.kpi-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.4s ease;
+}
+
+/* Estado semáforo — se aplica via JS añadiendo clases */
+.kpi-card.status--green  { border-color: var(--color-green); }
+.kpi-card.status--amber  { border-color: var(--color-amber); }
+.kpi-card.status--red    { border-color: var(--color-red);   }
+
+.kpi-card__name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+}
+
+.kpi-card__amounts {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.kpi-card__real,
+.kpi-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-card__amount-label {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kpi-card__amount {
+  font-size: 2.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.kpi-card__amount--meta {
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+/* ── Barra de progreso ────────────────────────────────────── */
+.progress-track {
+  height: 18px;
+  background: var(--color-bg);
+  border-radius: 9px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 9px;
+  background: var(--color-muted);   /* color base — JS lo sobreescribe */
+  transition: width 0.8s ease, background-color 0.4s ease;
+}
+
+/* Colores de la barra por estado */
+.progress-bar.bar--green { background: var(--color-green); }
+.progress-bar.bar--amber { background: var(--color-amber); }
+.progress-bar.bar--red   { background: var(--color-red);   }
+
+.kpi-card__pct-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kpi-card__pct {
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* El color del % sigue el estado del semáforo */
+.kpi-card.status--green .kpi-card__pct { color: var(--color-green); }
+.kpi-card.status--amber .kpi-card__pct { color: var(--color-amber); }
+.kpi-card.status--red   .kpi-card__pct { color: var(--color-red);   }
+
+.kpi-card__proyectado {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  font-style: italic;
+  text-align: right;
+  max-width: 280px;
+}
+
+/* ── Estado / último refresh ──────────────────────────────── */
+.data-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 4px;
+}
+
+.data-status__text {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.data-status__refresh {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* ── Spotify Widget ───────────────────────────────────────── */
+.spotify-widget {
+  position: fixed;
+  bottom: 32px;
+  right: 40px;
+  width: 380px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  /* Oculto por defecto — JS lo muestra cuando Spotify responde */
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+
+.spotify-widget.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.spotify-widget__track {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.spotify-widget__cover {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--color-border);
+  flex-shrink: 0;
+}
+
+.spotify-widget__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.spotify-widget__song {
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text);
+}
+
+.spotify-widget__artist {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Barra de progreso Spotify */
+.spotify-widget__progress-track {
+  height: 4px;
+  background: var(--color-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.spotify-widget__progress-bar {
+  height: 100%;
+  background: var(--color-spotify);
+  border-radius: 2px;
+  transition: width 1s linear;
+}
+
+/* Controles Spotify */
+.spotify-widget__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.sp-btn {
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+  line-height: 1;
+}
+
+.sp-btn:hover {
+  color: var(--color-text);
+  background: var(--color-border);
+}
+
+.sp-btn--main {
+  font-size: 1.6rem;
+  color: var(--color-spotify);
+  padding: 10px 16px;
+}
+
+.sp-btn--main:hover {
+  color: var(--color-spotify);
+  background: rgba(29, 185, 84, 0.1);
+}

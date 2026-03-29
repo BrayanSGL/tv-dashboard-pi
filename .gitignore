@@ -1,0 +1,20 @@
+# Dependencias de Node.js
+node_modules/
+
+# Variables de entorno — NUNCA subir al repo
+config/.env
+
+# Token de Spotify — se genera automáticamente, contiene datos sensibles
+spotify-proxy/token.json
+
+# Logs de PM2
+logs/
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

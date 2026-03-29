@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920" />
+  <title>Servicio Técnico — Hanna Instruments</title>
+  <link rel="stylesheet" href="display.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════════════════════ -->
+  <header class="header">
+    <div class="header__brand">
+      <span class="header__title">Servicio Técnico</span>
+      <span class="header__sub">Hanna Instruments Colombia</span>
+    </div>
+    <div class="header__meta">
+      <span id="js-fecha" class="header__date">—</span>
+      <span id="js-hora" class="header__time">—</span>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════
+       MAIN — KPI GRID
+  ══════════════════════════════════════════════════════ -->
+  <main class="dashboard">
+
+    <!-- ── Periodo activo ── -->
+    <div class="periodo-bar">
+      <span class="periodo-bar__label">Periodo</span>
+      <span id="js-periodo" class="periodo-bar__value">Cargando...</span>
+      <span class="periodo-bar__label">Último dato</span>
+      <span id="js-ultimo-dato" class="periodo-bar__value">—</span>
+      <span class="periodo-bar__label">Días transcurridos</span>
+      <span id="js-dias" class="periodo-bar__value">—</span>
+    </div>
+
+    <!-- ── KPI Cards ── -->
+    <div class="kpi-grid">
+
+      <!-- CALIBRACIONES -->
+      <article class="kpi-card" id="card-calibraciones">
+        <h2 class="kpi-card__name">Calibraciones</h2>
+
+        <div class="kpi-card__amounts">
+          <div class="kpi-card__real">
+            <span class="kpi-card__amount-label">Real</span>
+            <span id="js-cal-real" class="kpi-card__amount">—</span>
+          </div>
+          <div class="kpi-card__meta">
+            <span class="kpi-card__amount-label">Meta</span>
+            <span id="js-cal-meta" class="kpi-card__amount kpi-card__amount--meta">—</span>
+          </div>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="progress-track">
+          <div id="js-cal-bar" class="progress-bar" style="width: 0%"></div>
+        </div>
+        <div class="kpi-card__pct-row">
+          <span id="js-cal-pct" class="kpi-card__pct">0%</span>
+          <span id="js-cal-proyectado" class="kpi-card__proyectado">—</span>
+        </div>
+      </article>
+
+      <!-- MANTENIMIENTOS -->
+      <article class="kpi-card" id="card-mantenimientos">
+        <h2 class="kpi-card__name">Mantenimientos</h2>
+
+        <div class="kpi-card__amounts">
+          <div class="kpi-card__real">
+            <span class="kpi-card__amount-label">Real</span>
+            <span id="js-mant-real" class="kpi-card__amount">—</span>
+          </div>
+          <div class="kpi-card__meta">
+            <span class="kpi-card__amount-label">Meta</span>
+            <span id="js-mant-meta" class="kpi-card__amount kpi-card__amount--meta">—</span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="js-mant-bar" class="progress-bar" style="width: 0%"></div>
+        </div>
+        <div class="kpi-card__pct-row">
+          <span id="js-mant-pct" class="kpi-card__pct">0%</span>
+          <span id="js-mant-proyectado" class="kpi-card__proyectado">—</span>
+        </div>
+      </article>
+
+      <!-- ACUMULADO TOTAL -->
+      <article class="kpi-card" id="card-acumulado">
+        <h2 class="kpi-card__name">Acumulado Total</h2>
+
+        <div class="kpi-card__amounts">
+          <div class="kpi-card__real">
+            <span class="kpi-card__amount-label">Real</span>
+            <span id="js-acu-real" class="kpi-card__amount">—</span>
+          </div>
+          <div class="kpi-card__meta">
+            <span class="kpi-card__amount-label">Meta (Códigos)</span>
+            <span id="js-acu-meta" class="kpi-card__amount kpi-card__amount--meta">—</span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="js-acu-bar" class="progress-bar" style="width: 0%"></div>
+        </div>
+        <div class="kpi-card__pct-row">
+          <span id="js-acu-pct" class="kpi-card__pct">0%</span>
+          <span id="js-acu-proyectado" class="kpi-card__proyectado">—</span>
+        </div>
+      </article>
+
+    </div><!-- /kpi-grid -->
+
+    <!-- ── Estado de datos ── -->
+    <div class="data-status">
+      <span id="js-status-text" class="data-status__text">Conectando con Google Sheets...</span>
+      <span id="js-last-refresh" class="data-status__refresh">—</span>
+    </div>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════
+       SPOTIFY WIDGET (se activa cuando el proxy responde)
+  ══════════════════════════════════════════════════════ -->
+  <aside class="spotify-widget" id="js-spotify-widget">
+
+    <div class="spotify-widget__track">
+      <img id="js-sp-cover" class="spotify-widget__cover" src="" alt="Cover" />
+      <div class="spotify-widget__info">
+        <p id="js-sp-song" class="spotify-widget__song">—</p>
+        <p id="js-sp-artist" class="spotify-widget__artist">—</p>
+      </div>
+    </div>
+
+    <!-- Barra de progreso de la canción -->
+    <div class="spotify-widget__progress-track">
+      <div id="js-sp-progress" class="spotify-widget__progress-bar" style="width: 0%"></div>
+    </div>
+
+    <!-- Controles -->
+    <div class="spotify-widget__controls">
+      <button class="sp-btn" id="js-sp-prev" title="Anterior" onclick="spotifyControl('previous')">&#9664;&#9664;</button>
+      <button class="sp-btn sp-btn--main" id="js-sp-playpause" title="Play/Pause" onclick="spotifyControl('toggle')">&#9654;</button>
+      <button class="sp-btn" id="js-sp-next" title="Siguiente" onclick="spotifyControl('next')">&#9654;&#9654;</button>
+    </div>
+
+  </aside>
+
+  <script src="display.js"></script>
+</body>
+</html>
